@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Antrean Layanan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+        <h1>🏥 Sistem Manajemen Antrean Layanan</h1>
+        <p class="subtitle">Proyek Akhir Mata Kuliah Struktur Data dan Algoritma</p>
+        <p class="info-badge">Menggunakan Struktur Data <strong>Queue (FIFO - First In First Out)</strong></p>
+    </header>
+
+    <main class="container">
+        <!-- ==================== FORM TAMBAH ANTREAN ==================== -->
+        <section class="card form-section">
+            <h2>📝 Tambah Antrean Baru</h2>
+            <form id="formAntrean">
+                <div class="form-group">
+                    <label for="namaPelanggan">Nama Pelanggan:</label>
+                    <input type="text" id="namaPelanggan" placeholder="Masukkan nama pelanggan..." required>
+                </div>
+                <div class="form-group">
+                    <label for="jenisLayanan">Jenis Layanan:</label>
+                    <select id="jenisLayanan" required>
+                        <option value="">-- Pilih Layanan --</option>
+                        <option value="Pendaftaran">Pendaftaran</option>
+                        <option value="Konsultasi">Konsultasi</option>
+                        <option value="Pembayaran">Pembayaran</option>
+                        <option value="Pengambilan Dokumen">Pengambilan Dokumen</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">➕ Tambah ke Antrean</button>
+            </form>
+        </section>
+
+        <!-- ==================== KARTU ANTREAN DIPANGGIL ==================== -->
+        <section class="card now-serving">
+            <h2>📢 Sedang Dipanggil</h2>
+            <div id="currentServing" class="serving-display">
+                <p class="no-data">Belum ada antrean dipanggil</p>
+            </div>
+        </section>
+
+        <!-- ==================== TOMBOL AKSI ==================== -->
+        <section class="card action-section">
+            <h2>⚡ Aksi</h2>
+            <div class="action-buttons">
+                <button id="btnPanggil" class="btn btn-success">📣 Panggil Berikutnya</button>
+                <button id="btnReset" class="btn btn-danger">🔄 Reset Semua Antrean</button>
+            </div>
+        </section>
+
+        <!-- ==================== STATISTIK ==================== -->
+        <section class="card stats-section">
+            <h2>📊 Statistik</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalAntrean">0</span>
+                    <span class="stat-label">Total Antrean</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="sudahDilayani">0</span>
+                    <span class="stat-label">Sudah Dilayani</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="belumDilayani">0</span>
+                    <span class="stat-label">Menunggu</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TABEL DAFTAR ANTREAN ==================== -->
+        <section class="card">
+            <h2>📋 Daftar Antrean Aktif</h2>
+            <div class="table-responsive">
+                <table id="tabelAntrean">
+                    <thead>
+                        <tr>
+                            <th>No. Antrean</th>
+                            <th>Nama</th>
+                            <th>Layanan</th>
+                            <th>Waktu Daftar</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyAntrean">
+                        <tr class="no-data-row">
+                            <td colspan="5">Belum ada antrean</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== TABEL RIWAYAT ==================== -->
+        <section class="card">
+            <h2>📜 Riwayat Antrean (Sudah Dipanggil)</h2>
+            <div class="table-responsive">
+                <table id="tabelRiwayat">
+                    <thead>
+                        <tr>
+                            <th>No. Antrean</th>
+                            <th>Nama</th>
+                            <th>Layanan</th>
+                            <th>Waktu Daftar</th>
+                            <th>Waktu Dipanggil</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyRiwayat">
+                        <tr class="no-data-row">
+                            <td colspan="5">Belum ada riwayat</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== INFO KOMPLEKSITAS ==================== -->
+        <section class="card complexity-section">
+            <h2>📐 Analisis Kompleksitas Waktu (Big O)</h2>
+            <div class="complexity-grid">
+                <div class="complexity-item">
+                    <h3>Enqueue (Tambah)</h3>
+                    <span class="big-o">O(1)</span>
+                    <p>Menambahkan elemen di akhir array menggunakan push()</p>
+                </div>
+                <div class="complexity-item">
+                    <h3>Dequeue (Panggil)</h3>
+                    <span class="big-o">O(n)</span>
+                    <p>Mengambil elemen pertama menggunakan shift() — elemen lain bergeser</p>
+                </div>
+                <div class="complexity-item">
+                    <h3>Lihat Daftar</h3>
+                    <span class="big-o">O(n)</span>
+                    <p>Iterasi seluruh elemen untuk menampilkan tabel</p>
+                </div>
+                <div class="complexity-item">
+                    <h3>Hapus Antrean</h3>
+                    <span class="big-o">O(n)</span>
+                    <p>Mencari elemen berdasarkan ID lalu splice() untuk menghapus</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <p>© 2026 - Proyek Akhir Struktur Data dan Algoritma</p>
+        <p>Struktur Data: <strong>Queue</strong> | Prinsip: <strong>FIFO (First In First Out)</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
